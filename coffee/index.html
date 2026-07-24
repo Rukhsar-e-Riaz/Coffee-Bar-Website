@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karachi Cuisine | Modern Coffee Bar</title>
+  
+  <!-- Font Awesome CDN Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-mug-hot logo-icon"></i>
+        <span>Karachi <span class="highlight">Cuisine</span></span>
+      </a>
+      
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#food-menu">Menu</a></li>
+        <li><a href="#story">Our Story</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Navbar Order Now Button -->
+        <button class="btn-glow" onclick="openOrderModal()">
+          <i class="fa-solid fa-bag-shopping"></i> Order Now
+        </button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Order Now Modal Popup -->
+  <div class="order-modal-overlay" id="orderModal">
+    <div class="order-modal-card">
+      
+      <!-- Close Icon Button -->
+      <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close Modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      
+      <div class="modal-header">
+        <i class="fa-solid fa-bag-shopping modal-icon"></i>
+        <h2>Place Your Order</h2>
+        <p>Fill in your details to confirm your order</p>
+      </div>
+
+      <form id="checkoutForm" class="order-form">
+        <!-- Name Field -->
+        <div class="form-group">
+          <label for="fullName"><i class="fa-solid fa-user"></i> Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Ali Ahmed" required>
+        </div>
+
+        <!-- Contact Number -->
+        <div class="form-group">
+          <label for="phoneNum"><i class="fa-solid fa-phone"></i> Contact Number</label>
+          <input type="tel" id="phoneNum" placeholder="e.g. 0300 1234567" required>
+        </div>
+
+        <!-- City & Address Row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="cityName"><i class="fa-solid fa-city"></i> City</label>
+            <input type="text" id="cityName" value="Karachi" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="paymentType"><i class="fa-solid fa-wallet"></i> Order Type</label>
+            <select id="paymentType" required>
+              <option value="cod">Cash on Delivery (COD)</option>
+              <option value="takeaway">Takeaway</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="form-group">
+          <label for="fullAddress"><i class="fa-solid fa-location-dot"></i> Delivery Address</label>
+          <textarea id="fullAddress" rows="2" placeholder="House #, Street, Block / Area" required></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+          <button type="submit" class="btn-glow btn-submit">
+            <i class="fa-solid fa-check-circle"></i> Confirm Order
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-overlay"></div>
+      <div class="hero-container">
+        <div class="hero-text">
+          <span class="badge"><i class="fa-solid fa-fire"></i> Karachi's #1 Coffee Bar</span>
+          <h1>Elegance In Every <span class="text-gradient">Sip & Bite</span></h1>
+          <p>
+            Experience locally handcrafted specialty brews blended with rich Karachi food heritage. Premium beans, artisan brewing, and an unforgettable atmosphere.
+          </p>
+          <div class="hero-cta">
+            <button class="btn-glow" onclick="openOrderModal()">Order Now</button>
+            <a href="#food-menu" class="btn-outline">View Menu</a>
+          </div>
+          <div class="stats-row">
+            <div class="stat-item">
+              <h3>15+</h3>
+              <p>Specialty Beans</p>
+            </div>
+            <div class="stat-item">
+              <h3>4.9 ★</h3>
+              <p>5k+ Reviews</p>
+            </div>
+            <div class="stat-item">
+              <h3>100%</h3>
+              <p>Fresh Arabica</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="glow-sphere"></div>
+          <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Karachi Cuisine Special Coffee" class="floating-img">
+          <div class="floating-card">
+            <i class="fa-solid fa-award"></i>
+            <div>
+              <h4>Best Cold Brew '26</h4>
+              <p>Voted by Karachi Foodies</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coffee Menu Section -->
+    <section class="menu-section" id="menu">
+      <div class="section-header">
+        <span class="sub-title">Signature Selections</span>
+        <h2>Explore Karachi Favorites</h2>
+      </div>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80" alt="Zafran Espresso">
+            <span class="tag">Bestseller</span>
+          </div>
+          <div class="card-body">
+            <h3>Zafran Infused Espresso</h3>
+            <p>Double arabica shot layered with pure Kashmiri saffron syrup and foam.</p>
+            <div class="card-footer">
+              <span class="price">PKR 590</span>
+              <button class="btn-circle" onclick="openOrderModal()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80" alt="Iced Hazelnut">
+          </div>
+          <div class="card-body">
+            <h3>Karachi Cold Nitro</h3>
+            <p>Slow-steeped 18hr nitro cold brew topped with velvety vanilla cream.</p>
+            <div class="card-footer">
+              <span class="price">PKR 650</span>
+              <button class="btn-circle" onclick="openOrderModal()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-img">
+            <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=600&q=80" alt="Cardamom Mocha">
+          </div>
+          <div class="card-body">
+            <h3>Cardamom Dark Mocha</h3>
+            <p>70% dark Belgian chocolate blend fused with aromatic local spices.</p>
+            <div class="card-footer">
+              <span class="price">PKR 620</span>
+              <button class="btn-circle" onclick="openOrderModal()"><i class="fa-solid fa-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Food & Snacks Menu Section -->
+    <section class="food-section" id="food-menu">
+      <div class="food-container">
+        
+        <div class="section-header">
+          <span class="sub-title">Fresh & Savory Bites</span>
+          <h2>Karachi Cuisine Food Menu</h2>
+          <p class="section-desc">Pair your handcrafted coffee with our signature freshly prepared artisanal eats.</p>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="food-tabs">
+          <button class="tab-btn active" data-category="all">All Items</button>
+          <button class="tab-btn" data-category="sandwiches"><i class="fa-solid fa-bread-slice"></i> Sandwiches</button>
+          <button class="tab-btn" data-category="hotdogs"><i class="fa-solid fa-hotdog"></i> Hot Dogs</button>
+          <button class="tab-btn" data-category="fries"><i class="fa-solid fa-bowl-food"></i> French Fries</button>
+        </div>
+
+        <!-- Food Grid -->
+        <div class="food-grid">
+          <div class="food-card" data-category="sandwiches">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80" alt="Club Sandwich">
+              <span class="badge-tag">Chef's Special</span>
+            </div>
+            <div class="card-details">
+              <h3>Saddar Club Sandwich</h3>
+              <p>Triple-decker toasted bread loaded with grilled chicken, eggs, cheese, and fresh veggies.</p>
+              <div class="card-action">
+                <span class="food-price">PKR 750</span>
+                <button class="btn-add" onclick="openOrderModal()"><i class="fa-solid fa-cart-plus"></i> Order</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-category="sandwiches">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="BBQ Chicken Panini">
+            </div>
+            <div class="card-details">
+              <h3>Smoked BBQ Panini</h3>
+              <p>Artisanal sourdough bread pressed with smoky BBQ chicken, caramelized onions, and cheddar.</p>
+              <div class="card-action">
+                <span class="food-price">PKR 820</span>
+                <button class="btn-add" onclick="openOrderModal()"><i class="fa-solid fa-cart-plus"></i> Order</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-category="hotdogs">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1619740455993-9e612b1af08a?auto=format&fit=crop&w=600&q=80" alt="Karachi Loaded Hot Dog">
+              <span class="badge-tag">Popular</span>
+            </div>
+            <div class="card-details">
+              <h3>Karachi Loaded Hot Dog</h3>
+              <p>Jumbo grilled sausage in a brioche bun, topped with spicy mayo, mustard, and jalapeños.</p>
+              <div class="card-action">
+                <span class="food-price">PKR 680</span>
+                <button class="btn-add" onclick="openOrderModal()"><i class="fa-solid fa-cart-plus"></i> Order</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-card" data-category="fries">
+            <div class="card-image">
+              <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80" alt="Loaded Fries">
+              <span class="badge-tag">Bestseller</span>
+            </div>
+            <div class="card-details">
+              <h3>Burns Road Loaded Fries</h3>
+              <p>Crispy hand-cut fries topped with spiced minced chicken, garlic sauce, and melted cheese.</p>
+              <div class="card-action">
+                <span class="food-price">PKR 590</span>
+                <button class="btn-add" onclick="openOrderModal()"><i class="fa-solid fa-cart-plus"></i> Order</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story-section" id="story">
+      <div class="story-container">
+        <div class="story-image-box" id="storyImgBox">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Karachi Cuisine Roastery">
+          <div class="exp-badge">
+            <h3><span class="counter" data-target="8">0</span>+</h3>
+            <p>Years of Taste</p>
+          </div>
+        </div>
+
+        <div class="story-content">
+          <span class="sub-title">Our Heritage</span>
+          <h2>The Story Behind Karachi Cuisine</h2>
+          
+          <p class="story-lead">
+            Saddar ki choti si gaari se shuru hone wala yeh safar, aaj Karachi ka sab se pasandida coffee bar ban chuka hai.
+          </p>
+
+          <p class="story-description">
+            <strong>Karachi Cuisine</strong> me hum world-class coffee beans ko Karachi ke authentic flavors ke sath mix karte hain.
+          </p>
+
+          <div class="story-features">
+            <div class="feature">
+              <i class="fa-solid fa-seedling"></i>
+              <div>
+                <h4>Direct-Trade Beans</h4>
+                <p>Directly sourced from top organic coffee farms.</p>
+              </div>
+            </div>
+
+            <div class="feature">
+              <i class="fa-solid fa-fire-burner"></i>
+              <div>
+                <h4>Fresh Daily Roast</h4>
+                <p>Every batch is roasted daily for maximum fresh aroma.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="story-links">
+            <a href="#food-menu" class="btn-story-primary">
+              Explore Our Menu <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Section -->
+  <footer class="main-footer">
+    <div class="footer-container">
+      <div class="footer-col brand-col">
+        <h2 class="footer-logo">Karachi <span>Cuisine</span></h2>
+        <p class="brand-desc">
+          Bringing world-class single-origin coffee and artisanal fast bites to the heart of Karachi.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+          <li><a href="#food-menu"><i class="fa-solid fa-chevron-right"></i> Menu & Bites</a></li>
+          <li><a href="#story"><i class="fa-solid fa-chevron-right"></i> Our Story</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Opening Hours</h4>
+        <ul class="hours-list">
+          <li><span>Mon - Thu:</span> <span>11:00 AM - 01:00 AM</span></li>
+          <li><span>Fri - Sat:</span> <span>11:00 AM - 02:30 AM</span></li>
+          <li><span>Sunday:</span> <span>12:00 PM - 01:00 AM</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="col-title">Stay Updated</h4>
+        <form class="newsletter-form" id="newsletterForm">
+          <div class="input-group">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+            <button type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+          <p class="form-status" id="newsletterStatus"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="bottom-container">
+        <p>&copy; <span id="currentYear"></span> <strong>Karachi Cuisine</strong>. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS File Link -->
+  <script src="script.js"></script>
+</body>
+</html>
